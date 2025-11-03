@@ -1,0 +1,19 @@
+{
+	servers {
+		protocols h1 h2
+	}
+}
+
+localhost, 127.0.0.1 {
+	encode gzip
+	reverse_proxy http://php:8000
+	tls {
+		issuer internal
+		protocols tls1.2
+	}
+}
+
+:80 {
+	encode gzip
+	reverse_proxy http://php:8000
+}

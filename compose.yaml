@@ -1,0 +1,8 @@
+name: base
+
+include:
+  - compose.base.yaml
+  - compose.mysql.yaml
+  - compose.redis.yaml
+  - compose.caddy.yaml
+  # - compose.postgres.yaml

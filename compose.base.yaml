@@ -1,0 +1,13 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["php","/app/laravel/artisan","octane:start","--server=frankenphp","--host=0.0.0.0","--port=8000"]
+    working_dir: /app/laravel
+    volumes:
+      - ./laravel:/app/laravel
+    tty: true
+    depends_on:
+      - mysql
+      - redis
